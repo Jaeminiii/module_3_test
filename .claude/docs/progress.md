@@ -1,7 +1,7 @@
 # 방화벽 로그 모니터링 시스템 개발 진행 상황
 
 **최종 업데이트**: 2026-02-04
-**전체 진행률**: 15% (4/27 Features)
+**전체 진행률**: 19% (5/27 Features)
 
 ---
 
@@ -10,7 +10,7 @@
 | Phase | 완료 | 진행중 | 대기중 | 진행률 |
 |-------|------|--------|--------|--------|
 | Phase 1: 백엔드 기초 구축 | 0 | 0 | 6 | 0% |
-| Phase 2: 사용자 인증 및 권한 관리 | 0 | 0 | 2 | 0% |
+| Phase 2: 사용자 인증 및 권한 관리 | 1 | 0 | 1 | 50% |
 | Phase 3: 알림 시스템 | 0 | 0 | 2 | 0% |
 | Phase 4: 프론트엔드 UI 구현 | 4 | 0 | 4 | 50% |
 | Phase 5: API 연동 및 통합 | 0 | 0 | 2 | 0% |
@@ -89,18 +89,20 @@
 
 ---
 
-## 🎯 Phase 2: 사용자 인증 및 권한 관리 (0/2 완료)
+## 🎯 Phase 2: 사용자 인증 및 권한 관리 (1/2 완료)
 
-### Feature 2-1: 사용자 인증 시스템 구현 ⏳ 대기중
-- [ ] 비밀번호 해싱 유틸리티 (bcrypt)
-- [ ] JWT 토큰 생성 및 검증
-- [ ] 로그인 API (POST /api/v1/auth/login)
-- [ ] 로그아웃 API (POST /api/v1/auth/logout)
-- [ ] 현재 사용자 정보 조회 API
+### Feature 2-1: 사용자 인증 시스템 구현 ✅ 완료
+- [x] 비밀번호 해싱 유틸리티 (bcrypt)
+- [x] JWT 토큰 생성 및 검증
+- [x] 로그인 API (POST /api/v1/auth/login)
+- [x] 로그아웃 API (POST /api/v1/auth/logout)
+- [x] 현재 사용자 정보 조회 API (GET /api/v1/auth/me)
+- [x] 비밀번호 변경 API (POST /api/v1/auth/change-password)
+- [x] 권한 레벨별 의존성 (admin, manager, viewer)
 
-**상태**: 대기중
+**상태**: 완료
 **담당자**: -
-**예상 완료일**: -
+**완료일**: 2026-02-04
 
 ### Feature 2-2: 사용자 관리 API ⏳ 대기중
 - [ ] 사용자 목록 조회 (GET /api/v1/users)
@@ -357,14 +359,14 @@
 ## 📋 다음 작업 우선순위
 
 1. **우선순위 높음** 🔴
-   - Feature 1-1: FastAPI 프로젝트 초기 설정
-   - Feature 1-2: 데이터베이스 모델 설계 및 구현
-   - Feature 1-3: Pydantic 스키마 정의
+   - Feature 2-2: 사용자 관리 API (UPDATE/DELETE)
+   - Feature 1-4: 로그 CRUD API 완성 (UPDATE/DELETE)
+   - Feature 5-1: API 클라이언트 완성 (프론트엔드 연동)
 
 2. **우선순위 중간** 🟡
-   - Feature 1-4: 로그 CRUD API 구현
    - Feature 4-4: 로그 필터링 UI 구현
-   - Feature 5-1: API 클라이언트 완성
+   - Feature 4-8: 로그인/로그아웃 페이지 구현
+   - Feature 1-5: 로그 필터링 및 검색 API
 
 3. **우선순위 낮음** 🟢
    - Feature 6-1: 실시간 로그 모니터링 (WebSocket)
@@ -375,7 +377,16 @@
 
 ## 📝 최근 업데이트 이력
 
-### 2026-02-04
+### 2026-02-04 (오후)
+- ✅ Feature 2-1: 사용자 인증 시스템 구현 완료
+  - bcrypt 비밀번호 해싱 (core/security.py)
+  - JWT 토큰 생성/검증 (python-jose)
+  - 로그인/로그아웃 API (api/v1/endpoints/auth.py)
+  - 현재 사용자 조회 API
+  - 비밀번호 변경 API
+  - 권한 기반 의존성 (core/deps.py)
+
+### 2026-02-04 (오전)
 - ✅ 프론트엔드 기본 페이지 구조 생성 완료
 - ✅ 레이아웃 컴포넌트 (Header, Sidebar) 구현 완료
 - ✅ 대시보드 페이지 UI 구현 완료

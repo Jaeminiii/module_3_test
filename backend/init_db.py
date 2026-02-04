@@ -10,6 +10,7 @@ import sys
 import random
 from datetime import datetime, timedelta
 from app.core.database import init_db, SessionLocal
+from app.core.security import get_password_hash
 from app.models.log import Log
 from app.models.user import User
 from app.models.alert import AlertSetting
@@ -19,11 +20,14 @@ def create_sample_users(db):
     """Create sample users."""
     print("Creating sample users...")
 
+    # Hash the default password
+    default_password_hash = get_password_hash("admin123")
+
     users = [
         User(
             email="admin@firewall.com",
             username="admin",
-            hashed_password="hashed_admin123",  # Placeholder - will use bcrypt in Feature 2-1
+            hashed_password=default_password_hash,
             full_name="System Administrator",
             phone="+82-10-1234-5678",
             role="admin",
@@ -34,7 +38,7 @@ def create_sample_users(db):
         User(
             email="manager@firewall.com",
             username="manager",
-            hashed_password="hashed_admin123",
+            hashed_password=default_password_hash,
             full_name="Security Manager",
             phone="+82-10-2345-6789",
             role="manager",
@@ -45,7 +49,7 @@ def create_sample_users(db):
         User(
             email="viewer@firewall.com",
             username="viewer",
-            hashed_password="hashed_admin123",
+            hashed_password=default_password_hash,
             full_name="Log Viewer",
             phone="+82-10-3456-7890",
             role="viewer",
@@ -192,11 +196,10 @@ def main():
             create_sample_logs(db)
             create_sample_alerts(db)
             print("\n[OK] Sample data seeded successfully")
-            print("\n[INFO] Sample user credentials:")
+            print("\n[INFO] Sample user credentials (passwords are bcrypt hashed):")
             print("   Email: admin@firewall.com | Username: admin | Password: admin123")
             print("   Email: manager@firewall.com | Username: manager | Password: admin123")
             print("   Email: viewer@firewall.com | Username: viewer | Password: admin123")
-            print("\n[WARNING] Passwords are not hashed yet (will be implemented in Feature 2-1)")
         except Exception as e:
             print(f"\n[ERROR] Error seeding data: {e}")
             db.rollback()

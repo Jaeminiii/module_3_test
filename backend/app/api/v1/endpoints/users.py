@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from app.core.database import get_db
+from app.core.security import get_password_hash
 from app.models.user import User
 from app.schemas.user import User as UserSchema, UserCreate
 
@@ -55,11 +56,11 @@ def create_user(
     if existing_username:
         raise HTTPException(status_code=400, detail="Username already taken")
 
-    # Create user instance (password hashing will be implemented in Feature 2-1)
+    # Create user instance with hashed password
     db_user = User(
         email=user.email,
         username=user.username,
-        hashed_password=f"hashed_{user.password}",  # Placeholder - will be replaced with bcrypt
+        hashed_password=get_password_hash(user.password),
         full_name=user.full_name,
         phone=user.phone,
         role=user.role,
