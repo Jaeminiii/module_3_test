@@ -1,0 +1,460 @@
+
+> firewall-log-monitoring@0.1.0 test
+> jest --passWithNoTests --verbose
+
+PASS test/lib/api.test.js
+  API Client
+    Configuration
+      √ should have correct baseURL (4 ms)
+      √ should have correct timeout (1 ms)
+      √ should have correct content-type header
+    Request Interceptor
+      √ should pass through request config (8 ms)
+    Response Interceptor
+      √ should handle 401 unauthorized error (37 ms)
+      √ should handle 403 forbidden error (1 ms)
+      √ should handle 404 not found error (1 ms)
+      √ should handle 500 server error (1 ms)
+      √ should handle network error (2 ms)
+    HTTP Methods
+      √ should make GET request (1 ms)
+      √ should make POST request (1 ms)
+      √ should make PUT request
+      √ should make DELETE request (1 ms)
+
+PASS test/components/Header.test.js
+  Header Component
+    √ should render header title (27 ms)
+    √ should display user name (4 ms)
+    √ should render user avatar with first letter (3 ms)
+    √ should render notification bell button (49 ms)
+    √ should have correct header styling (2 ms)
+    √ should render user profile button (6 ms)
+
+PASS test/components/Sidebar.test.js
+  Sidebar Component
+    √ should render all navigation items (36 ms)
+    √ should render all navigation links with correct hrefs (76 ms)
+    √ should have correct sidebar styling (5 ms)
+    √ should render application title (10 ms)
+    √ should render version information (4 ms)
+    √ should highlight active navigation item (9 ms)
+    √ should show inactive styling for non-active items (11 ms)
+    √ should render icons for all menu items (3 ms)
+
+FAIL test/pages/logs.test.js (8.83 s)
+  LogsPage
+    √ should render page title (564 ms)
+    √ should show loading state initially (1 ms)
+    √ should render filter inputs (600 ms)
+    √ should render logs after loading (532 ms)
+    √ should display log table headers (551 ms)
+    √ should display correct log data in table (538 ms)
+    √ should display ALLOW action with green styling (539 ms)
+    × should display BLOCK action with red styling (1011 ms)
+    √ should update search filter on input change (695 ms)
+    √ should update level filter on select change (568 ms)
+    √ should display total log count (530 ms)
+    √ should render pagination buttons (533 ms)
+    √ should show hover effect on table rows (512 ms)
+    √ should handle filter form submission (555 ms)
+    √ should render filter options correctly (535 ms)
+
+  ● LogsPage › should display BLOCK action with red styling
+
+    Found multiple elements with the text: BLOCK
+
+    Here are the matching elements:
+
+    Ignored nodes: comments, script, style
+    [36m<span[39m
+      [33mclass[39m=[32m"px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800"[39m
+    [36m>[39m
+      [0mBLOCK[0m
+    [36m</span>[39m
+
+    Ignored nodes: comments, script, style
+    [36m<span[39m
+      [33mclass[39m=[32m"px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800"[39m
+    [36m>[39m
+      [0mBLOCK[0m
+    [36m</span>[39m
+
+    (If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"text-3xl font-bold mb-6"[39m
+          [36m>[39m
+            [0m로그 조회[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card mb-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid grid-cols-1 md:grid-cols-4 gap-4"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"input"[39m
+                [33mname[39m=[32m"search"[39m
+                [33mplaceholder[39m=[32m"IP 주소 또는 메시지 검색"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<select[39m
+                [33mclass[39m=[32m"input"[39m
+                [33mname[39m=[32m"level"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"all"[39m
+                [36m>[39m
+                  [0m모든 액션[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"allow"[39m
+                [36m>[39m
+                  [0m허용[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"block"[39m
+                [36m>[39m
+                  [0m차단[0m
+                [36m</option>[39m
+              [36m</select>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"input"[39m
+                [33mname[39m=[32m"startDate"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn-primary"[39m
+              [36m>[39m
+                [0m검색[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"overflow-x-auto"[39m
+            [36m>[39m
+              [36m<table[39m
+                [33mclass[39m=[32m"min-w-full divide-y divide-gray-200"[39m
+              [36m>[39m
+                [36m<thead[39m
+                  [33mclass[39m=[32m"bg-gray-50"[39m
+                [36m>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"[39m
+                    [36m>[39m
+                      [0m시간[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"[39m
+                    [36m>[39m
+                      [0m출발지 IP[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"[39m
+                    [36m>[39m
+                      [0m목적지 IP[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"[39m
+                    [36m>[39m
+                      [0m포트[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"[39m
+                    [36m>[39m
+                      [0m프로토콜[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"[39m
+                    [36m>[39m
+                      [0m액션[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mclass[39m=[32m"px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"[39m
+                    [36m>[39m
+                      [0m메시지[0m
+                    [36m</th>[39m
+                  [36m</tr>[39m
+                [36m</thead>[39m
+                [36m<tbody[39m
+                  [33mclass[39m=[32m"bg-white divide-y divide-gray-200"[39m
+                [36m>[39m
+                  [36m<tr[39m
+                    [33mclass[39m=[32m"hover:bg-gray-50"[39m
+                  [36m>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m2024-02-04 15:30:22[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m192.168.1.100[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m10.0.0.50[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m443[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0mTCP[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800"[39m
+                      [36m>[39m
+                        [0mALLOW[0m
+                      [36m</span>[39m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m정상 트래픽[0m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr[39m
+                    [33mclass[39m=[32m"hover:bg-gray-50"[39m
+                  [36m>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m2024-02-04 15:29:45[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m172.16.0.88[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m10.0.0.50[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m22[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0mTCP[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800"[39m
+                      [36m>[39m
+                        [0mBLOCK[0m
+                      [36m</span>[39m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0mSSH 접근 시도 차단[0m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr[39m
+                    [33mclass[39m=[32m"hover:bg-gray-50"[39m
+                  [36m>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m2024-02-04 15:28:10[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m192.168.1.150[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m10.0.0.100[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m80[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0mHTTP[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800"[39m
+                      [36m>[39m
+                        [0mALLOW[0m
+                      [36m</span>[39m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m웹 접근 허용[0m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr[39m
+                    [33mclass[39m=[32m"hover:bg-gray-50"[39m
+                  [36m>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m2024-02-04 15:27:33[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m203.142.88.22[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m10.0.0.50[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m3389[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0mTCP[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800"[39m
+                      [36m>[39m
+                        [0mBLOCK[0m
+                      [36m</span>[39m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0mRDP 공격 시도 차단[0m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr[39m
+                    [33mclass[39m=[32m"hover:bg-gray-50"[39m
+                  [36m>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m2024-02-04 15:26:18[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m192.168.1.200[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m10.0.0.200[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m443[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0mHTTPS[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 whitespace-nowrap"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800"[39m
+                      [36m>[39m
+                        [0mALLOW[0m
+                      [36m</span>[39m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mclass[39m=[32m"px-6 py-4 text-sm text-gray-900"[39m
+                    [36m>[39m
+                      [0m정상 트래픽[0m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                [36m</tbody>[39m
+              [36m</table>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-4 flex items-center justify-between"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"text-sm text-gray-700"[39m
+              [36m>[39m
+                [0m총 [0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"font-medium"[39m
+                [36m>[39m
+                  [0m5[0m
+                [36m</span>[39m
+                [0m개의 로그[0m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex space-x-2"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"btn-secondary"[39m
+                [36m>[39m
+                  [0m이전[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"btn-secondary"[39m
+                [36m>[39m
+                  [0m다음[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 108 |[39m     render([33m<[39m[33mLogsPage[39m [33m/[39m[33m>[39m)[33m;[39m
+     [90m 109 |[39m
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mawait[39m waitFor(() [33m=>[39m {
+     [90m     |[39m                  [31m[1m^[22m[39m
+     [90m 111 |[39m       expect(screen[33m.[39mgetByText([32m'BLOCK'[39m))[33m.[39mtoBeInTheDocument()[33m;[39m
+     [90m 112 |[39m     })[33m;[39m
+     [90m 113 |[39m[0m
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at Object.<anonymous> (test/pages/logs.test.js:110:18)
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 41 passed, 42 total
+Snapshots:   0 total
+Time:        9.637 s
+Ran all test suites.
